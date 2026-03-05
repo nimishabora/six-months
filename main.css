@@ -1,0 +1,135 @@
+#connections-game {
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: 'Georgia', serif;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tile {
+  padding: 28px 16px;
+  background: #e4f1fc;
+  border: 2px solid #7f9eb6;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tile.selected {
+  background: #c8e3ff;
+  border-color: #6ba1ff;
+}
+
+.solved-yellow {
+  background: #fff9c4;
+}
+
+.solved-green {
+  background: #c8e6c9;
+}
+
+.solved-blue {
+  background: #bbdefb;
+}
+
+.solved-purple {
+  background: #e1bee7;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.conn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #7f9eb6;
+  margin-bottom: 20px;
+}
+
+.conn-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2f4a5f;
+  margin: 0;
+}
+
+.hint-icon {
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.hint-icon:hover {
+  opacity: 1;
+}
+
+.hint-icon {
+  position: relative;
+}
+
+/* .hint-text {
+  font-size: 1rem;
+  color: #3b5870;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 2px solid #7f9eb6;
+  border-radius: 8px;
+  background: #e4f1fc;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.hint-text:hover {
+  background: #c8e3ff;
+  color: #2d4f6b;
+  transform: scale(1.05);
+} */
+
+.hint-text {
+  font-size: 1rem;
+  color: #3b5870;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #eaf4ff;
+  border: 2px solid #7f9eb6;
+  transition: background 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.hint-text:hover {
+  background: #cfe3f7;
+  color: #1f3a4d;
+  transform: scale(1.05);
+}
+
+#hint-message {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color: #2d4f6b;
+  background: #eaf4ff;
+  padding: 10px 14px;
+  border-left: 4px solid #7f9eb6;
+  border-radius: 6px;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#hint-message.show {
+  display: block;
+  opacity: 1;
+}

@@ -1,0 +1,102 @@
+<div id="connections-game">
+
+  <div class="conn-header">
+    <h2 class="conn-title">Our Connections</h2>
+    <span class="hint-text">Need a hint?</span>
+  </div>
+
+  <p id="hint-message" style="display:none; margin-top:10px; color:#3b5870; font-size:1rem;"></p>
+
+  <h2 class="conn-title">March 5th, 2026</h2>
+  <div id="grid"></div>
+  <p id="message"></p>
+
+</div>
+
+<head>
+  <link rel="stylesheet" href="main.css">
+</head>
+
+
+<script>
+
+document.querySelector(".hint-text").addEventListener("click", () => { const hintBox = document.getElementById("hint-message"); hintBox.textContent = "Try grouping the words by the moments we shared together."; hintBox.style.display = "block"; hintBox.classList.add("show"); });
+
+  const categories = {
+  yellow: {
+    name: "Best Dates",
+    words: ["MALL", "ZOO", "FAIR", "GAME"]
+  },
+  green: {
+    name: "My Favorite Night",
+    words: ["GEETI", "LIKED", "MY", "SONG"]
+  },
+  blue: {
+    name: "Places We Said I Love You for the First Time",
+    words: ["BLARNS", "SIDEWALK", "MCDONALDS", "CAR"]
+  },
+  purple: {
+    name: "Happy Six Months Baby with First Letter Changed",
+    words: ["SAPPY", "NIX", "PONTHS", "RABY"]
+  }
+};
+
+
+  const allWords = Object.values(categories)
+  .map(cat => cat.words)
+  .flat()
+  .sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById("grid");
+  const message = document.getElementById("message");
+  let selected = [];
+
+  allWords.forEach(word => {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.textContent = word;
+    tile.onclick = () => toggleSelect(tile);
+    grid.appendChild(tile);
+  });
+
+  function toggleSelect(tile) {
+    if (tile.classList.contains("solved")) return;
+
+    tile.classList.toggle("selected");
+    selected = [...document.querySelectorAll(".tile.selected")].map(t => t.textContent);
+
+    if (selected.length === 4) checkGroup();
+  }
+
+function checkGroup() {
+  for (const [color, data] of Object.entries(categories)) {
+    if (selected.every(w => data.words.includes(w))) {
+      markSolved(color, data.name);
+      return;
+    }
+  }
+  resetSelection();
+}
+
+
+  function markSolved(color, categoryName) {
+  document.querySelectorAll(".tile.selected").forEach(t => {
+    t.classList.remove("selected");
+    t.classList.add("solved", `solved-${color}`);
+  });
+
+  const reveal = document.createElement("p");
+  reveal.textContent = `✓ ${categoryName}`;
+  reveal.style.fontWeight = "bold";
+  reveal.style.color = "#444";
+  document.getElementById("connections-game").appendChild(reveal);
+
+  if (document.querySelectorAll(".solved").length === 16) {
+    message.textContent = "Happy 6 Months Baby, I love you more every day.";
+  }
+}
+
+  function resetSelection() {
+    document.querySelectorAll(".tile.selected").forEach(t => t.classList.remove("selected"));
+  }
+</script>
